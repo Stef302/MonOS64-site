@@ -1,0 +1,28 @@
+{
+    "schema": "v86-machine/1",
+    "id": "monos64",
+    "name": "MonOS64",
+    "os": {
+        "family": "MonOS",
+        "distro": "MonOS64",
+        "version": "1.0",
+        "arch": "x86_64",
+        "ui": "text"
+    },
+    "description": "MonOS64 - OS 64 bits ecrit en Rose. Demarre par l'entree BIOS (SeaBIOS) : banniere texte VGA du noyau de demonstration. Le bureau graphique Rose 1280x800 est un livrable UEFI, non supporte par v86.",
+    "machine": {
+        "memory_mb": 256,
+        "vram_mb": 8,
+        "acpi": false,
+        "boot_order": "cd,hd,fd",
+        "net_device_type": "none",
+        "relay_url": ""
+    },
+    "media": {
+        "cdrom": {
+            "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
+            "size": 18872320,
+            "async": true
+        }
+    }
+}
