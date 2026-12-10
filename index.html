@@ -64,7 +64,14 @@
       <img src="menu-recuperation.png" alt="menu de recuperation" style="max-width:100%;border-radius:8px">
     </p>
   </div>
-  <p class="note">Autre essai : <a href="qemu-wasm.html" style="color:var(--cyan)">QEMU complet en WebAssembly</a> (terminal série, sans interface graphique).</p>
+  <p class="note">
+      <b>Essayer l'OS dans le navigateur (64 bits)</b> : ouvrez
+      <a href="https://portlandhodl.github.io/v86_64/" style="color:var(--cyan)">v86_64</a>
+      (fork de v86 avec JIT 64 bits), cliquez <i>New</i> puis chargez
+      <code>os.img</code> en disquette (ou <code>MonOS64.iso</code> en CD) depuis votre disque.
+      Les images restent dans votre navigateur.
+    </p>
+<p class="note">Autre essai : <a href="qemu-wasm.html" style="color:var(--cyan)">QEMU complet en WebAssembly</a> (terminal série, sans interface graphique).</p>
   <footer>MonOS64 · sources Rose · ISO hybride BIOS + UEFI</footer>
 </main>
 <script src="build/libv86.js"></script>
