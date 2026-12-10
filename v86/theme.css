@@ -84,3 +84,26 @@ input, select, textarea {
 .rt-label { color: var(--mon-cyan2) !important; text-transform: uppercase; letter-spacing: 1px; }
 #runtime_infos { background: var(--mon-carte) !important; color: var(--mon-texte) !important; border-radius: 10px !important; }
 .info-head { color: var(--mon-cyan) !important; }
+
+/* ── disposition des boutons et icônes propres à MonOS64 ────────────────── */
+.mgr-toolbar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
+/* nos icônes texte remplacent celles du moteur */
+.tb svg { display: none !important; }
+#tb_start { order: 0; }
+#tb_manual { order: 1; }
+#tb_import { order: 2; }
+#tb_settings { order: 3; }
+#tb_export { order: 4; }
+#tb_remove { order: 5; }
+.mgr-toolbar .search { order: 6; margin-left: auto; }
+#tb_start::before { content: "▶ "; }
+#tb_manual::before { content: "+ "; }
+#tb_import::before { content: "⤓ "; }
+#tb_settings::before { content: "☰ "; }
+#tb_export::before { content: "⤒ "; }
+#tb_remove::before { content: "✕ "; }
+.tb-start { box-shadow: 0 0 0 2px #22d3ee33; }
+/* barre d'exécution : groupes empilés, boutons compacts */
+.rt-groups { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+.rt-group { background: #0b1526; }
+.rt-group button { padding: 5px 9px !important; }
