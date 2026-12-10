@@ -2,112 +2,125 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2300a8a8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27monospace%27 font-size=%2736%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23081018%27%3EM%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MonOS64 — essayez l'OS dans le navigateur</title>
+<title>MonOS64 — OS 64 bits en Rose</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2300a8a8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27monospace%27 font-size=%2736%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23081018%27%3EM%3C/text%3E%3C/svg%3E">
 <style>
-  :root { --fond:#0a1428; --panneau:#14203c; --cyan:#00a8a8; --texte:#e8f0f8; }
+  :root {
+    --fond: #070d19; --carte: #101a2e; --bord: #1d2c4a;
+    --cyan: #22d3ee; --cyan2: #00a8a8; --texte: #e6eef8; --dim: #8fa3bf;
+    --vert: #4ade80; --rouge: #f87171; --jaune: #fbbf24;
+  }
   * { box-sizing: border-box; }
-  body { margin:0; background:var(--fond); color:var(--texte);
-         font:15px/1.5 system-ui, sans-serif; }
-  header { background:var(--cyan); color:#081018; padding:18px 24px; }
-  header h1 { margin:0; font-size:22px; letter-spacing:1px; }
-  header p { margin:4px 0 0; font-size:13px; opacity:.85; }
-  main { max-width:1100px; margin:24px auto; padding:0 16px; }
-  .carte { background:var(--panneau); border:2px solid var(--cyan);
-           border-radius:10px; padding:16px; }
-  #ecran { margin:0 auto; width:fit-content; }
-  #ecran canvas { display:block; max-width:100%; background:#000; border-radius:6px; }
-  #ecran div { white-space:pre; font:14px monospace; color:#d8d8d8; }
-  .barre { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
-  button { background:var(--cyan); color:#041018; border:0; border-radius:6px;
-           padding:9px 16px; font-weight:600; cursor:pointer; }
-  button:disabled { opacity:.45; cursor:default; }
-  button.secondaire { background:transparent; color:var(--texte);
-                      border:1px solid var(--cyan); }
-  #etat { font-size:13px; opacity:.85; }
-  .note { font-size:13px; opacity:.8; margin-top:14px; }
-  code { background:#1c2a4a; padding:1px 5px; border-radius:4px; }
-  footer { text-align:center; font-size:12px; opacity:.6; margin:28px 0; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--fond); color: var(--texte);
+         font: 16px/1.6 system-ui, -apple-system, sans-serif; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  header { padding: 64px 24px 40px; text-align: center;
+           background: radial-gradient(60% 80% at 50% 0%, #0e2a3a 0%, transparent 100%);
+           border-bottom: 1px solid var(--bord); }
+  header h1 { margin: 0; font: 700 52px/1.1 ui-monospace, monospace; letter-spacing: 2px; }
+  header h1 span { color: var(--cyan); }
+  header p { margin: 14px auto 0; max-width: 640px; color: var(--dim); font-size: 17px; }
+  .badges { margin-top: 18px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+  .badge { border: 1px solid var(--bord); color: var(--dim); border-radius: 999px;
+           padding: 4px 12px; font-size: 13px; }
+  main { max-width: 1080px; margin: 0 auto; padding: 40px 20px 20px; }
+  section + section { margin-top: 48px; }
+  h2 { font: 600 22px/1.3 ui-monospace, monospace; margin: 0 0 6px; }
+  h2::before { content: "// "; color: var(--cyan2); }
+  .sous { color: var(--dim); margin: 0 0 18px; font-size: 15px; }
+  .grille { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+  .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; padding: 20px; }
+  .carte h3 { margin: 0 0 8px; font-size: 18px; }
+  .carte p { margin: 0 0 12px; color: var(--dim); font-size: 14px; }
+  .carte code { background: #0a1324; border: 1px solid var(--bord); border-radius: 6px;
+                padding: 1px 6px; font-size: 13px; color: var(--texte); }
+  .bouton { display: inline-block; background: var(--cyan); color: #041018;
+            border-radius: 8px; padding: 9px 16px; font-weight: 700; font-size: 14px; }
+  .bouton:hover { text-decoration: none; filter: brightness(1.1); }
+  .bouton.second { background: transparent; color: var(--texte); border: 1px solid var(--cyan2); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+  th { color: var(--dim); font-weight: 600; }
+  .ok { color: var(--vert); font-weight: 700; }
+  .non { color: var(--rouge); font-weight: 700; }
+  .part { color: var(--jaune); font-weight: 700; }
+  .captures { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+  figure { margin: 0; background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; overflow: hidden; }
+  figure img { display: block; width: 100%; height: auto; }
+  figcaption { padding: 10px 14px; font-size: 13px; color: var(--dim); }
+  footer { text-align: center; color: var(--dim); font-size: 13px;
+           padding: 40px 20px 60px; border-top: 1px solid var(--bord); margin-top: 48px; }
 </style>
 </head>
 <body>
 <header>
-  <h1>MonOS64</h1>
-  <p>Essai en ligne — machine virtuelle x86_64 (v86, WebAssembly) dans le navigateur</p>
+  <h1>Mon<span>OS</span>64</h1>
+  <p>Un système d'exploitation 64 bits dont tout le code est écrit en <b>Rose</b> :
+     secteur d'amorçage, noyau, bureau graphique, outils de construction.</p>
+  <div class="badges">
+    <span class="badge">x86_64</span>
+    <span class="badge">BIOS + UEFI</span>
+    <span class="badge">bureau 1280×800</span>
+    <span class="badge">100 % Rose</span>
+  </div>
 </header>
+
 <main>
-  <div class="carte">
-    <div id="ecran"><div></div><canvas></canvas></div>
-    <div class="barre">
-      <button id="demarrer">Démarrer</button>
-      <button id="redemarrer" class="secondaire" disabled>Redémarrer</button>
-      <span id="etat">prêt</span>
+  <section id="essayer">
+    <h2>Essayer en ligne</h2>
+    <p class="sous">L'émulation dans le navigateur est expérimentale : lire la colonne « état » avant de cliquer.</p>
+    <div class="grille">
+      <div class="carte">
+        <h3>VM x86_64 auto-hébergée (v86_64)</h3>
+        <p>Le gestionnaire de machines complet, servi depuis ce dépôt : charge
+           <code>monos64.json</code> (ISO et disquette hébergées ici) et démarre l'OS.
+           Attention : la lecture des images et l'amorçage 64 bits peuvent échouer selon la machine.</p>
+        <a class="bouton" href="v86/">Ouvrir la VM</a>
+        <a class="bouton second" href="monos64.json">Profil monos64.json</a>
+      </div>
+      <div class="carte">
+        <h3>QEMU complet en WebAssembly</h3>
+        <p>Un vrai QEMU compilé en WASM (build publique terminal-série, sans affichage
+           graphique). Utile pour discuter avec l'OS par la console série.</p>
+        <a class="bouton" href="qemu-wasm.html">Ouvrir le terminal QEMU</a>
+      </div>
     </div>
-    <p class="note">
-      La VM démarre <code>MonOS64.iso</code> par son entrée BIOS (SeaBIOS) :
-      le noyau de démonstration affiche sa bannière en mode texte VGA.
-      Le bureau graphique Rose 1280×800 est un livrable <b>UEFI</b> ; v86
-      n'implémente que le BIOS, il n'apparaîtra donc pas ici.
-    </p>
-  </div>
-  <div class="carte" style="margin-top:18px">
-    <h2 style="margin-top:0">Le vrai OS (captures réelles)</h2>
-    <p style="margin-top:0">
-      <b>UEFI</b> : bureau graphique Rose complet et menu de récupération, 1280×800.
-      Ces deux captures viennent de QEMU avec OVMF, pas d'une maquette HTML.
-    </p>
-    <p>
-      <img src="bureau-rose-uefi.png" alt="bureau Rose 1280x800" style="max-width:100%;border-radius:8px">
-    </p>
-    <p>
-      <img src="menu-recuperation.png" alt="menu de recuperation" style="max-width:100%;border-radius:8px">
-    </p>
-  </div>
-  <p class="note">
-      <b>Test en ligne via v86_64</b> : ouvrez
-      <a href="https://portlandhodl.github.io/v86_64/" style="color:var(--cyan)">v86_64</a>,
-      puis <i>Import</i> &rarr; onglet <i>URL</i> &rarr;
-      <code>https://stef302.github.io/MonOS64-site/monos64.json</code>
-      (ou glissez <code>os.img</code> en disquette). La machine MonOS64 se charge avec l'ISO
-      hébergée ici.
-    </p>
-<p class="note">Autre essai : <a href="qemu-wasm.html" style="color:var(--cyan)">QEMU complet en WebAssembly</a> (terminal série, sans interface graphique).</p>
-  <footer>MonOS64 · sources Rose · ISO hybride BIOS + UEFI</footer>
+  </section>
+
+  <section id="captures">
+    <h2>Le vrai OS</h2>
+    <p class="sous">Captures réelles sous QEMU + OVMF (UEFI), pas des maquettes HTML.</p>
+    <div class="captures">
+      <figure>
+        <img src="bureau-rose-uefi.png" alt="bureau Rose 1280x800">
+        <figcaption>Bureau graphique Rose 1280×800 : quatre fenêtres, barre des tâches, horloge.</figcaption>
+      </figure>
+      <figure>
+        <img src="menu-recuperation.png" alt="menu de récupération">
+        <figcaption>Menu de récupération UEFI (panneaux dessinés dans le framebuffer) : démarrer, infos, redémarrer, éteindre, console série.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="etat">
+    <h2>État mesuré</h2>
+    <p class="sous">Ce qui est vérifié, et où.</p>
+    <table>
+      <tr><th>Élément</th><th>État</th><th>Preuve</th></tr>
+      <tr><td>ISO hybride BIOS + UEFI</td><td class="ok">OK</td><td>démarre sous SeaBIOS et OVMF (QEMU)</td></tr>
+      <tr><td>Bureau graphique UEFI 1280×800</td><td class="ok">OK</td><td>capture 142 couleurs sous OVMF</td></tr>
+      <tr><td>Menu de récupération graphique</td><td class="ok">OK</td><td>options 1–5 mesurées (démarrage, infos, reset, extinction ACPI, console série)</td></tr>
+      <tr><td>Écriture disque (ATA PIO, noyau 64 bits)</td><td class="ok">OK en QEMU IDE</td><td>persistance md5 sur deux démarrages ; AHCI non supporté</td></tr>
+      <tr><td>.mos natifs exécutés par l'OS</td><td class="non">NON</td><td>apps compilées AArch64 Linux ; le noyau n'exécute pas d'apps</td></tr>
+      <tr><td>Démarrage de l'OS dans v86/v86_64</td><td class="part">instable</td><td>v86 d'origine panique en mode long ; v86_64 à tester</td></tr>
+      <tr><td>Bureau graphique en ligne (WASM)</td><td class="non">NON</td><td>aucune build QEMU WASM publique avec affichage VGA</td></tr>
+    </table>
+  </section>
 </main>
-<script src="build/libv86.js"></script>
-<script>
-  const etat = document.getElementById("etat");
-  const btnDemarrer = document.getElementById("demarrer");
-  const btnRedemarrer = document.getElementById("redemarrer");
-  let vm = null;
 
-  btnDemarrer.addEventListener("click", async () => {
-    btnDemarrer.disabled = true;
-    etat.textContent = "démarrage de la VM…";
-    vm = new V86({
-      wasm_path: "build/v86.wasm",
-      memory_size: 128 * 1024 * 1024,
-      vga_memory_size: 8 * 1024 * 1024,
-      screen_container: document.getElementById("ecran"),
-      bios: { url: "bios/seabios.bin" },
-      vga_bios: { url: "bios/vgabios.bin" },
-      cdrom: { url: "MonOS64.iso" },
-      boot_order: 0x312,
-      autostart: true,
-      disable_speaker: true,
-    });
-    await vm.ready;
-    etat.textContent = "VM en marche";
-    btnRedemarrer.disabled = false;
-  });
-
-  btnRedemarrer.addEventListener("click", async () => {
-    if (!vm) return;
-    etat.textContent = "redémarrage…";
-    await vm.restart();
-    etat.textContent = "VM en marche";
-  });
-</script>
+<footer>MonOS64 · sources Rose · ISO hybride BIOS + UEFI · dépôt MonOS64-site</footer>
 </body>
 </html>

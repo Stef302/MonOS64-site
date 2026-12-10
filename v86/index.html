@@ -1,0 +1,518 @@
+<!doctype html>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+
+<title>v86_64 — 64-bit Linux in your browser</title>
+<meta name="viewport" content="width=device-width,minimum-scale=1.0,maximum-scale=1.0,user-scalable=no,interactive-widget=resizes-content">
+<meta name="description" content="A virtual machine manager for x86-64 Linux distributions, emulated in WebAssembly with a 64-bit JIT. Pick an ISO and boot it in your browser: nothing to install.">
+<meta name="color-scheme" content="dark">
+
+
+<link rel="canonical" href="https://portlandhodl.github.io/v86_64/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:site_name" content="v86_64">
+<meta property="og:url" content="https://portlandhodl.github.io/v86_64/">
+<meta property="og:title" content="v86_64 — 64-bit Linux in your browser">
+<meta property="og:description" content="A virtual machine manager for x86-64 Linux distributions, emulated in WebAssembly with a 64-bit JIT. Pick an ISO and boot it in your browser: nothing to install.">
+<meta property="og:image" content="https://portlandhodl.github.io/v86_64/og.jpg">
+<meta property="og:image:secure_url" content="https://portlandhodl.github.io/v86_64/og.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="An Alpine Linux root shell running in the v86_64 browser emulator">
+<meta name="twitter:image" content="https://portlandhodl.github.io/v86_64/og.jpg">
+<meta name="twitter:image:alt" content="An Alpine Linux root shell running in the v86_64 browser emulator">
+<meta itemprop="image" content="https://portlandhodl.github.io/v86_64/og.jpg">
+<link rel="image_src" href="https://portlandhodl.github.io/v86_64/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="v86_64 — 64-bit Linux in your browser">
+<meta name="twitter:description" content="A virtual machine manager for x86-64 Linux distributions, emulated in WebAssembly with a 64-bit JIT. Pick an ISO and boot it in your browser: nothing to install.">
+<meta name="theme-color" content="#04070a">
+
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+
+<link rel="preload" href="build/v86.wasm" as="fetch" type="application/wasm" crossorigin>
+<script src="build/v86_all.js"></script>
+<link rel="stylesheet" href="v86.css">
+
+<div>
+    <div id="boot_options">
+        <div id="manager">
+            <header class="mgr-titlebar">
+                <div class="brand">
+                    <span class="brand-glyph">&#x259A;</span>
+                    <span class="glow">v86_64</span>
+                    <span class="dim">// virtual machine manager</span>
+                </div>
+                <div class="mgr-prompt">
+                    <span class="dim">root@v86:~#</span> <span id="mgr_clock"></span><span class="blinking-cursor">&nbsp;</span>
+                </div>
+            </header>
+
+            <nav class="mgr-toolbar" aria-label="Machine actions">
+                <button id="tb_import" class="tb" title="Load machine profiles (*.json) (Ctrl+I)">
+                    <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4.5-4.5M12 15l4.5-4.5M4 17v3h16v-3"/></svg>
+                    <span>Import</span>
+                </button>
+                <button id="tb_manual" class="tb" title="Configure a machine by hand from local disk images">
+                    <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>
+                    <span>New</span>
+                </button>
+                <span class="tb-sep"></span>
+                <button id="tb_settings" class="tb" title="Machine settings (Ctrl+S)" disabled>
+                    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg>
+                    <span>Settings</span>
+                </button>
+                <button id="tb_start" class="tb tb-start" title="Start the selected machine (Enter)" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>
+                    <span>Start</span>
+                </button>
+                <span class="tb-sep"></span>
+                <button id="tb_export" class="tb" title="Download the machine profile" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M12 15V3m0 0L7.5 7.5M12 3l4.5 4.5M4 17v3h16v-3"/></svg>
+                    <span>Export</span>
+                </button>
+                <button id="tb_remove" class="tb tb-danger" title="Remove imported machine (Del)" disabled>
+                    <svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m-8 0 1 13h8l1-13"/></svg>
+                    <span>Remove</span>
+                </button>
+                <span class="tb-spacer"></span>
+                <label class="search">
+                    <span class="dim">grep</span>
+                    <input id="mgr_search" type="search" placeholder="filter machines  [/]" autocomplete="off" spellcheck="false">
+                </label>
+            </nav>
+
+            <div class="mgr-body">
+                <aside class="mgr-sidebar">
+                    <div class="side-head">
+                        <span>MACHINES <span id="mgr_count" class="dim"></span></span>
+                    </div>
+                    <ul id="vm_list" role="listbox" aria-label="Machines"></ul>
+                    <div class="drop-hint">
+                        drop <b>*.json</b> to load a machine<br>
+                        drop an <b>.iso</b> to attach it
+                    </div>
+                </aside>
+                <main id="vm_details" class="mgr-details"></main>
+            </div>
+
+            <footer class="mgr-status">
+                <span id="mgr_status"></span>
+                <span class="mgr-links">
+                    <a href="debug.html">debug</a>
+                    <a href="https://github.com/portlandhodl/v86_64/blob/master/Readme.md">readme</a>
+                    <a href="https://github.com/portlandhodl/v86_64">github</a>
+                    <a href="https://github.com/copy/v86">upstream</a>
+                    <code>Version: <a id="version" href="https://github.com/portlandhodl/v86_64/commits/98e7110c2">98e7110c2</a> (Feb 16, 2021 12:02)</code>
+                </span>
+            </footer>
+
+            <div id="mgr_toasts" aria-live="polite"></div>
+        </div>
+
+        <div id="drop_overlay">
+            <div class="drop-box">
+                <div class="drop-glyph">&#x2913;</div>
+                <div class="glow">release to load</div>
+                <div class="dim">machine profiles (*.json) are imported, disk images are attached to the selected machine</div>
+            </div>
+        </div>
+
+        <dialog id="import_dialog" class="win">
+            <div class="win-title">&#x259A; Import machine</div>
+            <div class="win-tabs">
+                <button class="win-tab" data-tab="file">File</button>
+                <button class="win-tab" data-tab="url">URL</button>
+                <button class="win-tab" data-tab="paste">Paste</button>
+            </div>
+            <div class="win-body">
+                <div data-pane="file">
+                    <p>Pick one or more machine profiles. A profile is a JSON file naming the images to boot
+                    (ISO, disk, kernel) and the machine to run them on. Images are loaded from this server
+                    unless the profile gives absolute urls.</p>
+                    <label class="file-drop">
+                        <input id="import_file" type="file" accept=".json,application/json" multiple>
+                        <span>&#x2913; choose *.json, or drop files anywhere on the page</span>
+                    </label>
+                </div>
+                <div data-pane="url" hidden>
+                    <p>Fetch a profile from a url. Relative image paths in it are resolved against the profile's location.</p>
+                    <div class="row">
+                        <input id="import_url" type="url" placeholder="https://example.org/machines/distro.json" spellcheck="false">
+                        <button id="import_url_go">Fetch</button>
+                    </div>
+                </div>
+                <div data-pane="paste" hidden>
+                    <textarea id="import_paste" rows="14" spellcheck="false" placeholder='{ "id": "...", "name": "...", "media": { "cdrom": "distro.iso" } }'></textarea>
+                    <div class="row">
+                        <button id="import_template" class="ghost">Insert template</button>
+                        <span class="tb-spacer"></span>
+                        <button id="import_paste_go">Load</button>
+                    </div>
+                </div>
+                <pre id="import_error" class="error-text"></pre>
+            </div>
+            <div class="win-buttons">
+                <button id="import_cancel" class="ghost">Close</button>
+            </div>
+        </dialog>
+
+        <dialog id="settings_dialog" class="win win-wide">
+            <div class="win-title" id="settings_title">Settings</div>
+            <div class="settings-layout">
+                <nav class="settings-nav">
+                    <button class="win-tab" data-tab="general">&#x25C6; General</button>
+                    <button class="win-tab" data-tab="system">&#x25A3; System</button>
+                    <button class="win-tab" data-tab="display">&#x25A4; Display</button>
+                    <button class="win-tab" data-tab="storage">&#x25A5; Storage</button>
+                    <button class="win-tab" data-tab="network">&#x21C4; Network</button>
+                    <button class="win-tab" data-tab="audio">&#x266A; Audio</button>
+                    <button class="win-tab" data-tab="json">{ } Profile JSON</button>
+                </nav>
+                <div class="win-body settings-body">
+                    <div data-pane="general">
+                        <h4>General</h4>
+                        <label class="field"><span>Name</span><input id="set_name" type="text"></label>
+                        <div class="field"><span>ID</span><code id="set_id"></code></div>
+                        <label class="field field-top"><span>Description</span><textarea id="set_description" rows="5"></textarea></label>
+                    </div>
+                    <div data-pane="system" hidden>
+                        <h4>System</h4>
+                        <div class="field">
+                            <span>Base Memory</span>
+                            <div class="slider">
+                                <input id="set_memory_range" type="range" min="64" max="16384" step="64">
+                                <input id="set_memory" type="number" min="16" max="16384" step="16"> MiB
+                            </div>
+                        </div>
+                        <div class="field"><span></span><span id="set_memory_hint" class="hint"></span></div>
+                        <label class="field"><span>Boot Order</span>
+                            <select id="set_boot_order">
+                                <option value="0">Auto</option>
+                                <option value="213">Optical, Floppy, Hard Disk</option>
+                                <option value="123">Optical, Hard Disk, Floppy</option>
+                                <option value="231">Floppy, Optical, Hard Disk</option>
+                                <option value="321">Floppy, Hard Disk, Optical</option>
+                                <option value="312">Hard Disk, Floppy, Optical</option>
+                                <option value="132">Hard Disk, Optical, Floppy</option>
+                            </select>
+                        </label>
+                        <label class="field"><span>Enable ACPI</span><input id="set_acpi" type="checkbox"></label>
+                        <label class="field"><span>Floppy controller drives</span><input id="set_floppy" type="checkbox"></label>
+                    </div>
+                    <div data-pane="display" hidden>
+                        <h4>Display</h4>
+                        <label class="field"><span>Video Memory</span><span><input id="set_vram" type="number" min="1" max="128" step="1"> MiB</span></label>
+                        <label class="field"><span>virtio-gpu (WebGPU)</span><input id="set_virtio_gpu" type="checkbox"></label>
+                        <div class="field"><span></span><span class="hint">virtio-gpu needs direct kernel boot: boot loader menus are drawn on the VGA card.</span></div>
+                    </div>
+                    <div data-pane="storage" hidden>
+                        <h4>Storage</h4>
+                        <label class="field"><span>Optical drive url</span><input id="set_cdrom_url" type="text" spellcheck="false" placeholder="distro.iso (relative to the image directory)"></label>
+                        <label class="field"><span>Kernel command line</span><input id="set_cmdline" type="text" spellcheck="false" placeholder="only used with a kernel (bzImage)"></label>
+                        <div class="field field-top">
+                            <span>Local image</span>
+                            <div>
+                                <div class="row">
+                                    <select id="set_local_type">
+                                        <option value="cdrom">Optical drive</option>
+                                        <option value="hda">Hard disk</option>
+                                        <option value="hdb">Second hard disk</option>
+                                        <option value="fda">Floppy</option>
+                                        <option value="bzimage">Kernel</option>
+                                        <option value="initrd">Initrd</option>
+                                    </select>
+                                    <label class="file-button">attach file&hellip;<input id="set_local_file" type="file"></label>
+                                </div>
+                                <div class="hint">Replaces the served image for this session. Files stay in your browser.</div>
+                                <div id="set_local_files"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-pane="network" hidden>
+                        <h4>Network</h4>
+                        <label class="field"><span>Adapter</span>
+                            <select id="set_nic">
+                                <option value="ne2k">NE2000 (ne2k)</option>
+                                <option value="virtio">virtio-net</option>
+                                <option value="none">Not attached</option>
+                            </select>
+                        </label>
+                        <label class="field"><span>Use global relay</span><input id="set_relay_default" type="checkbox"></label>
+                        <label class="field"><span>Relay url</span><input id="set_relay" type="text" spellcheck="false" placeholder="empty: no network backend"></label>
+                        <div class="field">
+                            <span>Presets</span>
+                            <span class="presets">
+                                <a data-relay="">none</a>
+                                <a data-relay="wisp://{host}/wisp/" title="Wisp proxy of tools/serve.mjs --wisp on this host">this host (wisp)</a>
+                                <a data-relay="inbrowser">inbrowser</a>
+                                <a data-relay="wss://relay.widgetry.org/">public relay</a>
+                                <a data-relay="fetch">fetch</a>
+                            </span>
+                        </div>
+                    </div>
+                    <div data-pane="audio" hidden>
+                        <h4>Audio</h4>
+                        <label class="field"><span>Disable audio</span><input id="set_mute" type="checkbox"></label>
+                    </div>
+                    <div data-pane="json" hidden>
+                        <h4>Profile JSON</h4>
+                        <textarea id="set_json" rows="20" spellcheck="false"></textarea>
+                    </div>
+                    <pre id="set_error" class="error-text"></pre>
+                </div>
+            </div>
+            <div class="win-buttons">
+                <button id="set_revert" class="ghost tb-danger" hidden>Restore served settings</button>
+                <span class="tb-spacer"></span>
+                <button id="set_cancel" class="ghost">Cancel</button>
+                <button id="set_ok">OK</button>
+            </div>
+        </dialog>
+
+        <dialog id="manual_dialog" class="win win-wide">
+            <div class="win-title">&#x259A; New machine from local images</div>
+            <div class="win-body">
+                <table id="setup">
+                    <tr>
+                        <td><label for="cdrom_image">CD image</label></td>
+                        <td><input type="file" id="cdrom_image"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="fda_image">Floppy disk image</label></td>
+                        <td><input type="file" id="fda_image"> or <a id="fda_toggle_empty_disk">create empty floppy disk</a></td>
+                    </tr>
+                    <tr>
+                        <td><label for="fdb_image">Second floppy disk image</label></td>
+                        <td><input type="file" id="fdb_image"> or <a id="fdb_toggle_empty_disk">create empty floppy disk</a></td>
+                    </tr>
+                    <tr>
+                        <td><label for="hda_image">Hard disk image</label></td>
+                        <td><input type="file" id="hda_image"> or <a id="hda_toggle_empty_disk">create empty hard disk</a></td>
+                    </tr>
+                    <tr>
+                        <td><label for="hdb_image">Second hard disk image</label></td>
+                        <td><input type="file" id="hdb_image"> or <a id="hdb_toggle_empty_disk">create empty hard disk</a></td>
+                    </tr>
+                    <tr>
+                        <td><label for="bzimage">Kernel image (bzimage)</label></td>
+                        <td><input type="file" id="bzimage"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="initrd">initrd</label></td>
+                        <td><input type="file" id="initrd"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="bios">BIOS</label></td>
+                        <td><input type="file" id="bios"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="vga_bios">VGA BIOS</label></td>
+                        <td><input type="file" id="vga_bios"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="2" class="dim">Disk images are not uploaded to the server<hr></td>
+                    </tr>
+                    <tr>
+                        <td><label for="memory_size">Memory size</label></td>
+                        <td><input id="memory_size" type="number" value="128" min="16" max="16384" step="16"> MB</td>
+                    </tr>
+                    <tr>
+                        <td><label for="vga_memory_size">Video Memory size</label></td>
+                        <td><input id="vga_memory_size" type="number" value="8" min="1" max="128" step="1"> MB</td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><hr></td>
+                    </tr>
+                    <tr>
+                        <td><label for="relay_url">Networking proxy</label><br>
+                            <span class="presets">
+                                <a id="network_none">none</a> <a id="network_inbrowser">inbrowser</a> <a id="network_relay">public relay</a> <a id="network_wisp">wisp</a> <a id="network_fetch">fetch</a>
+                            </span>
+                        </td>
+                        <td><input id="relay_url" type="text" value="wss://relay.widgetry.org/" spellcheck="false"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="net_device_type">Network Device Type</label></td>
+                        <td>
+                            <select id="net_device_type">
+                                <option value="ne2k">ne2k</option>
+                                <option value="virtio">virtio</option>
+                                <option value="none">none</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr id="mtu_ui" style="display: none">
+                        <td><label for="mtu">Network MTU</label></td>
+                        <td><input id="mtu" type="number" value="1500" min="68" max="65535" step="1"> B</td>
+                    </tr>
+                    <tr>
+                        <td><label for="modem">Modem</label></td>
+                        <td>
+                            <select id="modem">
+                                <option value="none">None</option>
+                                <option value="1">UART1</option>
+                                <option value="2">UART2</option>
+                                <option value="3">UART3</option>
+                            </select>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="2"><hr></td>
+                    </tr>
+                    <tr>
+                        <td><label for="disable_audio">Disable audio</label></td>
+                        <td><input id="disable_audio" type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="acpi">Enable ACPI</label></td>
+                        <td><input id="acpi" type="checkbox"></td>
+                    </tr>
+                    <tr>
+                        <td><label for="boot_order">Boot order</label></td>
+                        <td>
+                            <select id="boot_order">
+                                <option value="0">Auto</option>
+                                <option value="213">CD / Floppy / Hard Disk</option>
+                                <option value="123">CD / Hard Disk / Floppy</option>
+                                <option value="231">Floppy / CD / Hard Disk</option>
+                                <option value="321">Floppy / Hard Disk / CD</option>
+                                <option value="312">Hard Disk / Floppy / CD</option>
+                                <option value="132">Hard Disk / CD / Floppy</option>
+                            </select>
+                        </td>
+                    </tr>
+                </table>
+                <p class="dim">The networking proxy, audio and ACPI settings here also apply to profiles that don't set them.</p>
+            </div>
+            <div class="win-buttons">
+                <span class="tb-spacer"></span>
+                <button id="manual_cancel" class="ghost">Close</button>
+                <button id="start_emulation">&#x25B6; Start Emulation</button>
+            </div>
+        </dialog>
+    </div>
+
+    <div id="runtime_options" style="display: none">
+        <div class="rt-title">
+            <button id="back_to_manager" class="rt-back" title="Power off this machine and return to the machine manager">&#x25C0; Machines</button>
+            <span class="brand-glyph">&#x259A;</span>
+            <span id="vm_title" class="glow">custom machine</span>
+            <span id="vm_state" class="rt-state">[Loading]</span>
+            <span class="tb-spacer"></span>
+            <a id="rt_brand" class="dim" title="Back to the machine manager">v86_64</a>
+        </div>
+        <div class="rt-groups">
+            <div class="rt-group">
+                <span class="rt-label">machine</span>
+                <button id="run">Pause</button>
+                <button id="reset">Reset</button>
+                <button id="exit" class="tb-danger">Exit</button>
+            </div>
+            <div class="rt-group">
+                <span class="rt-label">input</span>
+                <button id="ctrlaltdel">Ctrl-Alt-Del</button>
+                <button id="alttab">Alt-Tab</button>
+                <button id="toggle_mouse">Disable mouse</button>
+                <button id="lock_mouse">Lock mouse</button>
+            </div>
+            <div class="rt-group">
+                <span class="rt-label">view</span>
+                <button id="fullscreen">Fullscreen</button>
+                <button id="toggle_theatre">Theatre mode</button>
+                <button style="display: none" id="toggle_zoom_to_fit">Zoom to fit</button>
+                <button id="take_screenshot">Screenshot</button>
+                <button id="mute">Mute</button>
+                <label class="rt-scale">scale <input type="number" min="0.25" step="0.25" value="1.0" id="scale"></label>
+            </div>
+            <div class="rt-group">
+                <span class="rt-label">devices</span>
+                <button id="change_cdrom_image" title="Either a single .iso file or multiple files of any type">Insert CD</button>
+                <button id="change_fda_image">Insert floppy</button>
+                <button id="change_fdb_image">Insert floppy B</button>
+                <button id="get_cdrom_image">Get CD</button>
+                <button id="get_fda_image">Get floppy</button>
+                <button id="get_fdb_image">Get floppy B</button>
+                <button id="get_hda_image">Get disk</button>
+                <button id="get_hdb_image">Get disk B</button>
+            </div>
+            <div class="rt-group">
+                <span class="rt-label">state</span>
+                <button id="save_state">Save state</button>
+                <button id="load_state">Load state</button>
+                <button id="memory_dump">Memory dump</button>
+                <button id="capture_network_traffic" title="In wireshark: file -> import from hex -> tick direction indication, timestamp %s.%f">Capture network</button>
+            </div>
+        </div>
+    </div>
+    <pre style="display: none" id="loading"></pre>
+</div>
+
+<div id="screen_container" style="display: none">
+    <div id="screen"></div>
+    <canvas id="vga"></canvas>
+    <div style="position: absolute; top: 0; z-index: 10">
+        <textarea class="phone_keyboard"></textarea>
+    </div>
+</div>
+
+<div id="runtime_infos" style="display: none">
+    <div class="info-head">STATUS</div>
+    Running: <span id="running_time">0s</span><br>
+    Speed: <span id="speed">0</span> mIPS<br>
+    Avg speed: <span id="avg_speed">0</span> mIPS<br>
+    <br>
+    <div id="info_storage" style="display: none">
+        <b>IDE device<span id="ide_type"></span></b><br>
+        Sectors read: <span id="info_storage_sectors_read">0</span><br>
+        Bytes read: <span id="info_storage_bytes_read">0</span><br>
+        Sectors written: <span id="info_storage_sectors_written">0</span><br>
+        Bytes written: <span id="info_storage_bytes_written">0</span><br>
+        Status: <span id="info_storage_status"></span><br>
+        <br>
+    </div>
+    <div id="info_filesystem" style="display: none">
+        <b>9p Filesystem</b><br>
+        Bytes read: <span id="info_filesystem_bytes_read">0</span><br>
+        Bytes written: <span id="info_filesystem_bytes_written">0</span><br>
+        <div style="white-space: nowrap; overflow-x: hidden">Last file: <span id="info_filesystem_last_file"></span></div>
+        Status: <span id="info_filesystem_status"></span><br>
+        <br>
+    </div>
+    <div id="info_network" style="display: none">
+        <b>Network</b><br>
+        Bytes received: <span id="info_network_bytes_received">0</span><br>
+        Bytes transmitted: <span id="info_network_bytes_transmitted">0</span><br>
+        <br>
+    </div>
+    <b>VGA</b><br>
+    Mode: <span id="info_vga_mode"></span><br>
+    Resolution: <span id="info_res">-</span><br>
+    <br>
+    Mouse: <span id="info_mouse_enabled">No</span><br>
+
+    <div id="description" style="display: none"><br></div>
+</div>
+
+<div id="filesystem_panel" style="display: none">
+    <label>
+        Send files to emulator<br>
+        <input type="file" id="filesystem_send_file" multiple>
+    </label>
+    <br><br>
+    <label>
+        Get file from emulator<br>
+        <input type="text" id="filesystem_get_file" placeholder="Absolute path">
+    </label>
+</div>
+
+<br style="clear: both">
+
+<div id="terminal"></div>
+
+<button id="toggle_ui" style="display: none">Hide UI</button>
+<div id="theatre_background" style="display: none"></div>
