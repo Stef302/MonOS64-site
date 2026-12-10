@@ -14,11 +14,16 @@
         "memory_mb": 256,
         "vram_mb": 8,
         "acpi": false,
-        "boot_order": "cd,hd,fd",
+        "boot_order": "fd,cd,hd",
         "net_device_type": "none",
         "relay_url": ""
     },
     "media": {
+        "fda": {
+            "url": "https://stef302.github.io/MonOS64-site/os.img",
+            "size": 1474560,
+            "async": true
+        },
         "cdrom": {
             "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
             "size": 18872320,
