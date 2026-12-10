@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonOS64 — essayez l'OS dans le navigateur</title>
+<style>
+  :root { --fond:#0a1428; --panneau:#14203c; --cyan:#00a8a8; --texte:#e8f0f8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fond); color:var(--texte);
+         font:15px/1.5 system-ui, sans-serif; }
+  header { background:var(--cyan); color:#081018; padding:18px 24px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:1px; }
+  header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px; }
+  .carte { background:var(--panneau); border:2px solid var(--cyan);
+           border-radius:10px; padding:16px; }
+  #ecran { margin:0 auto; width:fit-content; }
+  #ecran canvas { display:block; max-width:100%; background:#000; border-radius:6px; }
+  #ecran div { white-space:pre; font:14px monospace; color:#d8d8d8; }
+  .barre { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px; }
+  button { background:var(--cyan); color:#041018; border:0; border-radius:6px;
+           padding:9px 16px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.secondaire { background:transparent; color:var(--texte);
+                      border:1px solid var(--cyan); }
+  #etat { font-size:13px; opacity:.85; }
+  .note { font-size:13px; opacity:.8; margin-top:14px; }
+  code { background:#1c2a4a; padding:1px 5px; border-radius:4px; }
+  footer { text-align:center; font-size:12px; opacity:.6; margin:28px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MonOS64</h1>
+  <p>Essai en ligne — machine virtuelle x86_64 (v86, WebAssembly) dans le navigateur</p>
+</header>
+<main>
+  <div class="carte">
+    <div id="ecran"><div></div><canvas></canvas></div>
+    <div class="barre">
+      <button id="demarrer">Démarrer</button>
+      <button id="redemarrer" class="secondaire" disabled>Redémarrer</button>
+      <span id="etat">prêt</span>
+    </div>
+    <p class="note">
+      La VM démarre <code>MonOS64.iso</code> par son entrée BIOS (SeaBIOS) :
+      le noyau de démonstration affiche sa bannière en mode texte VGA.
+      Le bureau graphique Rose 1280×800 est un livrable <b>UEFI</b> ; v86
+      n'implémente que le BIOS, il n'apparaîtra donc pas ici.
+    </p>
+  </div>
+  <footer>MonOS64 · sources Rose · ISO hybride BIOS + UEFI</footer>
+</main>
+<script src="build/libv86.js"></script>
+<script>
+  const etat = document.getElementById("etat");
+  const btnDemarrer = document.getElementById("demarrer");
+  const btnRedemarrer = document.getElementById("redemarrer");
+  let vm = null;
+
+  btnDemarrer.addEventListener("click", async () => {
+    btnDemarrer.disabled = true;
+    etat.textContent = "démarrage de la VM…";
+    vm = new V86({
+      wasm_path: "build/v86.wasm",
+      memory_size: 128 * 1024 * 1024,
+      vga_memory_size: 8 * 1024 * 1024,
+      screen_container: document.getElementById("ecran"),
+      bios: { url: "bios/seabios.bin" },
+      vga_bios: { url: "bios/vgabios.bin" },
+      cdrom: { url: "MonOS64.iso" },
+      boot_order: 0x312,
+      autostart: true,
+      disable_speaker: true,
+    });
+    await vm.ready;
+    etat.textContent = "VM en marche";
+    btnRedemarrer.disabled = false;
+  });
+
+  btnRedemarrer.addEventListener("click", async () => {
+    if (!vm) return;
+    etat.textContent = "redémarrage…";
+    await vm.restart();
+    etat.textContent = "VM en marche";
+  });
+</script>
+</body>
+</html>
