@@ -158,3 +158,16 @@ nav.mgr-toolbar .search input { width: 100% !important; }
 .vm-item-text, .vm-item-name, .vm-item-sub { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
 #vm_details { min-width: 0 !important; overflow-y: auto !important; max-height: calc(100vh - 90px) !important; padding-bottom: 90px !important; }
 .mgr-status { position: static !important; }
+
+/* ── corrections v6 : la page defile, rien n'est coupe ───────────────────── */
+#vm_details {
+  max-height: none !important;
+  overflow: visible !important;
+  padding-bottom: 24px !important;
+}
+.mgr-sidebar { width: auto !important; max-width: 100% !important; }
+#vm_list li {
+  box-sizing: border-box !important;
+  width: auto !important;
+  margin: 4px 8px !important;
+}
