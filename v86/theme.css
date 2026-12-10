@@ -149,3 +149,12 @@ nav.mgr-toolbar .search input { flex: 1 1 auto; min-width: 0; }
 nav.mgr-toolbar .search > span:first-child { display: none !important; }
 nav.mgr-toolbar .search input { width: 100% !important; }
 #vm_list li { margin: 4px 8px !important; }
+
+/* ── corrections v5 : plus de debordement, colonnes bornees ─────────────── */
+#manager { grid-template-columns: 300px minmax(0, 1fr) !important; }
+.mgr-sidebar { overflow: hidden !important; min-width: 0 !important; }
+#vm_list, #vm_list li { min-width: 0 !important; max-width: 100% !important; overflow: hidden !important; }
+#vm_list li { width: calc(100% - 16px) !important; }
+.vm-item-text, .vm-item-name, .vm-item-sub { overflow: hidden !important; text-overflow: ellipsis !important; white-space: nowrap !important; }
+#vm_details { min-width: 0 !important; overflow-y: auto !important; max-height: calc(100vh - 90px) !important; padding-bottom: 90px !important; }
+.mgr-status { position: static !important; }
