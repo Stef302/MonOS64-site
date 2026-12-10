@@ -1,0 +1,86 @@
+/* theme.css - habillage MonOS64 par-dessus l'interface v86_64 (moteur inchange).
+   Palette et typographie du site MonOS64 : fond nuit, cyan, monospace. */
+
+:root {
+  --mon-fond: #070d19;
+  --mon-carte: #101a2e;
+  --mon-bord: #1d2c4a;
+  --mon-cyan: #22d3ee;
+  --mon-cyan2: #00a8a8;
+  --mon-texte: #e6eef8;
+  --mon-dim: #8fa3bf;
+}
+
+html, body {
+  background: var(--mon-fond) !important;
+  color: var(--mon-texte) !important;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+}
+
+/* barre de titre du gestionnaire */
+#manager header,
+.mgr-titlebar {
+  background: linear-gradient(90deg, #0b2530 0%, var(--mon-fond) 60%) !important;
+  border-bottom: 1px solid var(--mon-cyan2) !important;
+  padding: 14px 18px !important;
+}
+.brand .glow, .glow { color: var(--mon-cyan) !important; text-shadow: none !important; }
+.dim { color: var(--mon-dim) !important; }
+
+/* barre d'outils */
+.mgr-toolbar, nav {
+  background: var(--mon-carte) !important;
+  border-bottom: 1px solid var(--mon-bord) !important;
+  gap: 10px !important;
+}
+button, .tb {
+  background: transparent !important;
+  color: var(--mon-texte) !important;
+  border: 1px solid var(--mon-bord) !important;
+  border-radius: 8px !important;
+  padding: 7px 12px !important;
+  font: 600 13px ui-monospace, monospace !important;
+}
+button:hover, .tb:hover { border-color: var(--mon-cyan) !important; color: var(--mon-cyan) !important; }
+.tb-start, button.primary, #start_emulation, #set_ok {
+  background: var(--mon-cyan) !important; color: #041018 !important;
+  border-color: var(--mon-cyan) !important;
+}
+.tb-danger, #exit { border-color: #f87171 !important; color: #f87171 !important; }
+input, select, textarea {
+  background: #0a1324 !important; color: var(--mon-texte) !important;
+  border: 1px solid var(--mon-bord) !important; border-radius: 6px !important;
+  font-family: ui-monospace, monospace !important;
+}
+
+/* corps : liste des machines + details */
+.mgr-body { background: var(--mon-fond) !important; }
+.mgr-sidebar {
+  background: var(--mon-carte) !important;
+  border-right: 1px solid var(--mon-bord) !important;
+}
+.side-head { color: var(--mon-cyan2) !important; letter-spacing: 1px; }
+#vm_list li { border: 1px solid transparent !important; border-radius: 8px !important; }
+#vm_list li.selected, #vm_list li:hover { border-color: var(--mon-cyan2) !important; background: #0b2530 !important; }
+.mgr-details { color: var(--mon-texte) !important; }
+.mgr-status {
+  background: var(--mon-carte) !important; border-top: 1px solid var(--mon-bord) !important;
+  color: var(--mon-dim) !important;
+}
+
+/* fenetres modales */
+.win, dialog {
+  background: var(--mon-carte) !important; color: var(--mon-texte) !important;
+  border: 1px solid var(--mon-cyan2) !important; border-radius: 12px !important;
+}
+.win-title { background: #0b2530 !important; color: var(--mon-cyan) !important; }
+.win-tab[aria-selected=true], .win-tab.active { border-color: var(--mon-cyan) !important; color: var(--mon-cyan) !important; }
+
+/* ecran de la VM */
+#screen_container { background: #000 !important; border: 2px solid var(--mon-cyan2) !important; border-radius: 10px !important; }
+#screen { font-family: ui-monospace, monospace !important; }
+.rt-title { background: var(--mon-carte) !important; border-bottom: 1px solid var(--mon-bord) !important; }
+.rt-group { border: 1px solid var(--mon-bord) !important; border-radius: 10px !important; padding: 8px 10px !important; }
+.rt-label { color: var(--mon-cyan2) !important; text-transform: uppercase; letter-spacing: 1px; }
+#runtime_infos { background: var(--mon-carte) !important; color: var(--mon-texte) !important; border-radius: 10px !important; }
+.info-head { color: var(--mon-cyan) !important; }
