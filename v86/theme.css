@@ -1,93 +1,91 @@
-/* theme.css - habillage MonOS64 par-dessus l'interface v86_64 (moteur inchange).
-   Palette et typographie du site MonOS64 : fond nuit, cyan, monospace. */
+/* theme.css - habillage et disposition MonOS64 par-dessus le moteur v86_64.
+   Palette du site MonOS64 : fond nuit, cyan, monospace. Aucun vert. */
 
 :root {
-  --mon-fond: #070d19;
-  --mon-carte: #101a2e;
-  --mon-bord: #1d2c4a;
-  --mon-cyan: #22d3ee;
-  --mon-cyan2: #00a8a8;
-  --mon-texte: #e6eef8;
-  --mon-dim: #8fa3bf;
+  --bg: #070d19;
+  --bg-1: #0a1324;
+  --bg-2: #101a2e;
+  --bg-3: #16233c;
+  --line: #1d2c4a;
+  --line-2: #2a3d63;
+  --fg: #e6eef8;
+  --dim: #8fa3bf;
+  --green: #22d3ee;
+  --green-2: #00a8a8;
+  --cyan: #67e8f9;
+  --amber: #fbbf24;
+  --red: #f87171;
+  --badge: #22d3ee;
+  --glow: 0 0 6px rgba(34, 211, 238, 0.45), 0 0 18px rgba(34, 211, 238, 0.15);
 }
 
 html, body {
-  background: var(--mon-fond) !important;
-  color: var(--mon-texte) !important;
+  background: var(--bg) !important;
+  color: var(--fg) !important;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
 }
 
-/* barre de titre du gestionnaire */
-#manager header,
-.mgr-titlebar {
-  background: linear-gradient(90deg, #0b2530 0%, var(--mon-fond) 60%) !important;
-  border-bottom: 1px solid var(--mon-cyan2) !important;
+/* ── disposition : rail de commandes a gauche, details a droite ─────────── */
+#manager {
+  display: grid !important;
+  grid-template-columns: 250px 1fr !important;
+  grid-template-rows: auto auto 1fr auto !important;
+  grid-template-areas:
+    "titre titre"
+    "barre details"
+    "cote details"
+    "pied pied" !important;
+  min-height: 100vh;
+}
+#manager > header.mgr-titlebar { grid-area: titre; }
+#manager > nav.mgr-toolbar { grid-area: barre; }
+#manager > .mgr-body { display: contents !important; }
+#manager > .mgr-body > aside.mgr-sidebar { grid-area: cote; }
+#manager > .mgr-body > main#vm_details { grid-area: details; }
+#manager > footer.mgr-status { grid-area: pied; }
+
+header.mgr-titlebar {
+  background: linear-gradient(90deg, #0b2530 0%, var(--bg) 70%) !important;
+  border-bottom: 1px solid var(--line-2) !important;
   padding: 14px 18px !important;
 }
-.brand .glow, .glow { color: var(--mon-cyan) !important; text-shadow: none !important; }
-.dim { color: var(--mon-dim) !important; }
+.brand .glow, .glow { color: var(--cyan) !important; text-shadow: none !important; }
+.dim { color: var(--dim) !important; }
 
-/* barre d'outils */
-.mgr-toolbar, nav {
-  background: var(--mon-carte) !important;
-  border-bottom: 1px solid var(--mon-bord) !important;
-  gap: 10px !important;
+/* barre d'outils verticale (rail) */
+nav.mgr-toolbar {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 14px !important;
+  background: var(--bg-1) !important;
+  border-right: 1px solid var(--line) !important;
+  border-bottom: 0 !important;
 }
+nav.mgr-toolbar .tb-sep { display: none !important; }
+nav.mgr-toolbar .search { margin: 8px 0 0 !important; order: 9; }
+
 button, .tb {
   background: transparent !important;
-  color: var(--mon-texte) !important;
-  border: 1px solid var(--mon-bord) !important;
+  color: var(--fg) !important;
+  border: 1px solid var(--line) !important;
   border-radius: 8px !important;
-  padding: 7px 12px !important;
+  padding: 8px 12px !important;
   font: 600 13px ui-monospace, monospace !important;
+  text-align: left !important;
 }
-button:hover, .tb:hover { border-color: var(--mon-cyan) !important; color: var(--mon-cyan) !important; }
-.tb-start, button.primary, #start_emulation, #set_ok {
-  background: var(--mon-cyan) !important; color: #041018 !important;
-  border-color: var(--mon-cyan) !important;
+button:hover, .tb:hover { border-color: var(--cyan) !important; color: var(--cyan) !important; }
+.tb-start, #start_emulation, #set_ok {
+  background: var(--cyan) !important; color: #041018 !important; border-color: var(--cyan) !important;
 }
-.tb-danger, #exit { border-color: #f87171 !important; color: #f87171 !important; }
+.tb-danger, #exit { border-color: var(--red) !important; color: var(--red) !important; }
 input, select, textarea {
-  background: #0a1324 !important; color: var(--mon-texte) !important;
-  border: 1px solid var(--mon-bord) !important; border-radius: 6px !important;
+  background: var(--bg-1) !important; color: var(--fg) !important;
+  border: 1px solid var(--line) !important; border-radius: 6px !important;
   font-family: ui-monospace, monospace !important;
 }
 
-/* corps : liste des machines + details */
-.mgr-body { background: var(--mon-fond) !important; }
-.mgr-sidebar {
-  background: var(--mon-carte) !important;
-  border-right: 1px solid var(--mon-bord) !important;
-}
-.side-head { color: var(--mon-cyan2) !important; letter-spacing: 1px; }
-#vm_list li { border: 1px solid transparent !important; border-radius: 8px !important; }
-#vm_list li.selected, #vm_list li:hover { border-color: var(--mon-cyan2) !important; background: #0b2530 !important; }
-.mgr-details { color: var(--mon-texte) !important; }
-.mgr-status {
-  background: var(--mon-carte) !important; border-top: 1px solid var(--mon-bord) !important;
-  color: var(--mon-dim) !important;
-}
-
-/* fenetres modales */
-.win, dialog {
-  background: var(--mon-carte) !important; color: var(--mon-texte) !important;
-  border: 1px solid var(--mon-cyan2) !important; border-radius: 12px !important;
-}
-.win-title { background: #0b2530 !important; color: var(--mon-cyan) !important; }
-.win-tab[aria-selected=true], .win-tab.active { border-color: var(--mon-cyan) !important; color: var(--mon-cyan) !important; }
-
-/* ecran de la VM */
-#screen_container { background: #000 !important; border: 2px solid var(--mon-cyan2) !important; border-radius: 10px !important; }
-#screen { font-family: ui-monospace, monospace !important; }
-.rt-title { background: var(--mon-carte) !important; border-bottom: 1px solid var(--mon-bord) !important; }
-.rt-group { border: 1px solid var(--mon-bord) !important; border-radius: 10px !important; padding: 8px 10px !important; }
-.rt-label { color: var(--mon-cyan2) !important; text-transform: uppercase; letter-spacing: 1px; }
-#runtime_infos { background: var(--mon-carte) !important; color: var(--mon-texte) !important; border-radius: 10px !important; }
-.info-head { color: var(--mon-cyan) !important; }
-
-/* ── disposition des boutons et icônes propres à MonOS64 ────────────────── */
-.mgr-toolbar { display: flex !important; flex-wrap: wrap !important; align-items: center !important; }
-/* nos icônes texte remplacent celles du moteur */
+/* nos icones texte a la place des SVG du moteur */
 .tb svg { display: none !important; }
 #tb_start { order: 0; }
 #tb_manual { order: 1; }
@@ -95,40 +93,36 @@ input, select, textarea {
 #tb_settings { order: 3; }
 #tb_export { order: 4; }
 #tb_remove { order: 5; }
-.mgr-toolbar .search { order: 6; margin-left: auto; }
 #tb_start::before { content: "▶ "; }
 #tb_manual::before { content: "+ "; }
 #tb_import::before { content: "⤓ "; }
 #tb_settings::before { content: "☰ "; }
 #tb_export::before { content: "⤒ "; }
 #tb_remove::before { content: "✕ "; }
-.tb-start { box-shadow: 0 0 0 2px #22d3ee33; }
-/* barre d'exécution : groupes empilés, boutons compacts */
-.rt-groups { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
-.rt-group { background: #0b1526; }
-.rt-group button { padding: 5px 9px !important; }
 
-/* ── refonte v2 : plus de vert, disposition en grille différente ─────────── */
-:root {
-  --bg: #070d19; --bg-1: #0b1526; --bg-2: #101a2e; --bg-3: #16233c;
-  --line: #1d2c4a; --line-2: #2a3f63;
-  --fg: #e6eef8; --dim: #8fa3bf;
-  --green: #22d3ee; --green-2: #00a8a8;
-  --cyan: #67e8f9; --amber: #fbbf24; --red: #f87171;
-  --glow: none; --badge: #22d3ee;
+/* liste des machines */
+.mgr-sidebar { background: var(--bg-1) !important; border-right: 0 !important; }
+.side-head { color: var(--cyan) !important; letter-spacing: 1px; }
+#vm_list li { border: 1px solid transparent !important; border-radius: 8px !important; margin: 4px 8px; }
+#vm_list li.selected, #vm_list li:hover { border-color: var(--cyan) !important; background: #0b2530 !important; }
+.mgr-details { color: var(--fg) !important; padding: 20px !important; }
+.mgr-status { background: var(--bg-1) !important; border-top: 1px solid var(--line) !important; color: var(--dim) !important; }
+
+/* fenetres modales */
+.win, dialog {
+  background: var(--bg-2) !important; color: var(--fg) !important;
+  border: 1px solid var(--line-2) !important; border-radius: 12px !important;
 }
-/* le gestionnaire : titre en haut, outils à gauche, détails à droite */
-#manager {
-  display: grid !important;
-  grid-template-columns: 300px 1fr !important;
-  grid-template-areas: "titre titre" "outils details" "liste details" "pied pied" !important;
-  min-height: 100vh;
-}
-#manager > header { grid-area: titre; }
-#manager > nav.mgr-toolbar { grid-area: outils; flex-direction: column !important; align-items: stretch !important; padding: 12px !important; border-right: 1px solid var(--line) !important; border-bottom: 0 !important; }
-#manager > .mgr-body { display: contents !important; }
-#manager .mgr-sidebar { grid-area: liste; border-right: 1px solid var(--line) !important; }
-#manager #vm_details { grid-area: details; padding: 18px !important; }
-#manager > footer.mgr-status { grid-area: pied; }
-.mgr-toolbar .search { order: 0 !important; margin: 0 0 10px 0 !important; }
-.mgr-toolbar button { justify-content: flex-start !important; }
+.win-title { background: #0b2530 !important; color: var(--cyan) !important; }
+.win-tab[aria-selected=true], .win-tab.active { border-color: var(--cyan) !important; color: var(--cyan) !important; }
+
+/* ecran de la VM */
+#screen_container { background: #000 !important; border: 2px solid var(--line-2) !important; border-radius: 10px !important; }
+#screen { font-family: ui-monospace, monospace !important; }
+.rt-title { background: var(--bg-2) !important; border-bottom: 1px solid var(--line) !important; }
+.rt-groups { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
+.rt-group { background: var(--bg-1) !important; border: 1px solid var(--line) !important; border-radius: 10px !important; padding: 8px 10px !important; }
+.rt-group button { padding: 5px 9px !important; }
+.rt-label { color: var(--cyan) !important; text-transform: uppercase; letter-spacing: 1px; }
+#runtime_infos { background: var(--bg-2) !important; color: var(--fg) !important; border-radius: 10px !important; }
+.info-head { color: var(--cyan) !important; }
