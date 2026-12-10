@@ -126,3 +126,14 @@ input, select, textarea {
 .rt-label { color: var(--cyan) !important; text-transform: uppercase; letter-spacing: 1px; }
 #runtime_infos { background: var(--bg-2) !important; color: var(--fg) !important; border-radius: 10px !important; }
 .info-head { color: var(--cyan) !important; }
+
+/* ── corrections v3 : recherche, marque, verts residuels ────────────────── */
+nav.mgr-toolbar .search { display: flex; align-items: center; gap: 6px; }
+nav.mgr-toolbar .search input { flex: 1 1 auto; min-width: 0; }
+.brand-glyph { color: var(--cyan) !important; font-size: 0 !important; }
+.brand-glyph::before { content: "◈"; font-size: 18px; }
+/* avatars de machine : plus de vert */
+#vm_list li *, #vm_details * { }
+[class*="avatar"], [class*="machine-icon"], [class*="vm-icon"] {
+  background: #0b2530 !important; color: var(--cyan) !important; border-color: var(--cyan) !important;
+}
