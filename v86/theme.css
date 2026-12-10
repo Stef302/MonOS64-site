@@ -107,3 +107,28 @@ input, select, textarea {
 .rt-groups { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 14px; }
 .rt-group { background: #0b1526; }
 .rt-group button { padding: 5px 9px !important; }
+
+/* ── refonte v2 : plus de vert, disposition en grille différente ─────────── */
+:root {
+  --bg: #070d19; --bg-1: #0b1526; --bg-2: #101a2e; --bg-3: #16233c;
+  --line: #1d2c4a; --line-2: #2a3f63;
+  --fg: #e6eef8; --dim: #8fa3bf;
+  --green: #22d3ee; --green-2: #00a8a8;
+  --cyan: #67e8f9; --amber: #fbbf24; --red: #f87171;
+  --glow: none; --badge: #22d3ee;
+}
+/* le gestionnaire : titre en haut, outils à gauche, détails à droite */
+#manager {
+  display: grid !important;
+  grid-template-columns: 300px 1fr !important;
+  grid-template-areas: "titre titre" "outils details" "liste details" "pied pied" !important;
+  min-height: 100vh;
+}
+#manager > header { grid-area: titre; }
+#manager > nav.mgr-toolbar { grid-area: outils; flex-direction: column !important; align-items: stretch !important; padding: 12px !important; border-right: 1px solid var(--line) !important; border-bottom: 0 !important; }
+#manager > .mgr-body { display: contents !important; }
+#manager .mgr-sidebar { grid-area: liste; border-right: 1px solid var(--line) !important; }
+#manager #vm_details { grid-area: details; padding: 18px !important; }
+#manager > footer.mgr-status { grid-area: pied; }
+.mgr-toolbar .search { order: 0 !important; margin: 0 0 10px 0 !important; }
+.mgr-toolbar button { justify-content: flex-start !important; }
