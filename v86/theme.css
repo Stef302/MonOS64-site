@@ -137,3 +137,15 @@ nav.mgr-toolbar .search input { flex: 1 1 auto; min-width: 0; }
 [class*="avatar"], [class*="machine-icon"], [class*="vm-icon"] {
   background: #0b2530 !important; color: var(--cyan) !important; border-color: var(--cyan) !important;
 }
+
+/* ── corrections v4 : badge de machine, recherche dans le rail ──────────── */
+.vm-badge {
+  background: #0b2530 !important;
+  color: var(--cyan) !important;
+  border: 1px solid var(--cyan) !important;
+  border-radius: 8px !important;
+  text-shadow: none !important;
+}
+nav.mgr-toolbar .search > span:first-child { display: none !important; }
+nav.mgr-toolbar .search input { width: 100% !important; }
+#vm_list li { margin: 4px 8px !important; }
