@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MonOS64 — QEMU complet en WebAssembly</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2712%27 fill=%27%2300a8a8%27/%3E%3Ctext x=%2732%27 y=%2744%27 font-family=%27monospace%27 font-size=%2736%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23081018%27%3EM%3C/text%3E%3C/svg%3E">
+<style>
+  :root { --fond:#0a1428; --panneau:#14203c; --cyan:#00a8a8; --texte:#e8f0f8; }
+  body { margin:0; background:var(--fond); color:var(--texte); font:15px/1.5 system-ui, sans-serif; }
+  header { background:var(--cyan); color:#081018; padding:18px 24px; }
+  header h1 { margin:0; font-size:22px; letter-spacing:1px; }
+  header p { margin:4px 0 0; font-size:13px; opacity:.85; }
+  main { max-width:1100px; margin:24px auto; padding:0 16px; }
+  .carte { background:var(--panneau); border:2px solid var(--cyan); border-radius:10px; padding:16px; }
+  #terminal { width:100%; height:520px; background:#000; border-radius:6px; padding:8px; }
+  .barre { display:flex; gap:10px; align-items:center; margin-top:14px; }
+  button { background:var(--cyan); color:#041018; border:0; border-radius:6px; padding:9px 16px; font-weight:600; cursor:pointer; }
+  button:disabled { opacity:.45; cursor:default; }
+  #etat { font-size:13px; opacity:.85; }
+  .note { font-size:13px; opacity:.8; margin-top:14px; }
+  code { background:#1c2a4a; padding:1px 5px; border-radius:4px; }
+  footer { text-align:center; font-size:12px; opacity:.6; margin:28px 0; }
+</style>
+</head>
+<body>
+<header>
+  <h1>MonOS64</h1>
+  <p>QEMU complet en WebAssembly (qemu-wasm) — terminal série de l'OS</p>
+</header>
+<main>
+  <div class="carte">
+    <div id="terminal"></div>
+    <div class="barre">
+      <button id="demarrer">Démarrer la VM</button>
+      <span id="etat">prêt</span>
+    </div>
+    <p class="note">
+      Démarre <code>os.img</code> (disquette) puis <code>MonOS64.iso</code> (CD) dans un vrai
+      QEMU compilé en WebAssembly. La sortie visible est la <b>console série</b> :
+      l'écran VGA graphique (bureau Rose, menu en panneaux) n'est pas affiché par
+      cette build sans interface graphique. Tapez <code>ECHAP</code> ou <code>F8</code>
+      au clavier pour ouvrir le menu de récupération (option texte).
+    </p>
+  </div>
+  <footer>MonOS64 · QEMU en WebAssembly · sources Rose</footer>
+</main>
+<script>
+  var Module = {
+    arguments: [
+      '-M', 'pc', '-m', '256M', '-nographic', '-nic', 'none',
+      '-drive', 'file=/pack-os/os.img,format=raw,if=floppy',
+      '-cdrom', '/pack-os/MonOS64.iso'
+    ],
+    locateFile: function (path) { return path; },
+    preRun: [],
+  };
+</script>
+<script src="coi-serviceworker.js"></script>
+<script type="module">
+  import 'https://unpkg.com/xterm@5.3.0/lib/xterm.js';
+  import 'https://unpkg.com/xterm-pty/index.js';
+  import initEmscriptenModule from './qemu-out.js';
+
+  const etat = document.getElementById('etat');
+  const btn = document.getElementById('demarrer');
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    etat.textContent = 'chargement des images…';
+    const [dOs, dIso] = await Promise.all([
+      fetch('os.img').then(r => r.arrayBuffer()),
+      fetch('MonOS64.iso').then(r => r.arrayBuffer()),
+    ]);
+
+    const xterm = new Terminal({ convertEol: true });
+    xterm.open(document.getElementById('terminal'));
+    const { master, slave } = openpty();
+    xterm.loadAddon(master);
+    Module.pty = slave;
+
+    Module['preRun'].push((mod) => {
+      mod.FS.mkdir('/pack-os');
+      mod.FS.writeFile('/pack-os/os.img', new Uint8Array(dOs));
+      mod.FS.writeFile('/pack-os/MonOS64.iso', new Uint8Array(dIso));
+    });
+
+    etat.textContent = 'démarrage de QEMU (wasm)…';
+    const instance = await initEmscriptenModule(Module);
+
+    const oldPoll = Module['TTY'].stream_ops.poll;
+    const pty = Module['pty'];
+    Module['TTY'].stream_ops.poll = function (stream, timeout) {
+      if (!pty.readable) {
+        return (pty.readable ? 1 : 0) | (pty.writable ? 4 : 0);
+      }
+      return oldPoll.call(stream, timeout);
+    };
+    etat.textContent = 'VM en marche (série)';
+  });
+</script>
+</body>
+</html>
