@@ -9,7 +9,7 @@
         "arch": "x86_64",
         "ui": "text"
     },
-    "description": "MonOS64 - OS 64 bits ecrit en Rose. Demarre par l'entree BIOS (SeaBIOS) : banniere texte VGA du noyau de demonstration. Le bureau graphique Rose 1280x800 est un livrable UEFI, non supporte par v86.",
+    "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par l'entree BIOS (VESA, SeaBIOS) comme par l'entree UEFI (OVMF). L'image disquette os.img reste le noyau texte de demonstration ; le bureau graphique n'est pas prouve sous v86.",
     "machine": {
         "memory_mb": 256,
         "vram_mb": 8,
