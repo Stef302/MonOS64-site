@@ -20,7 +20,7 @@
     },
     "media": {
         "fda": {
-            "url": "https://stef302.github.io/MonOS64-site/os.img",
+            "url": "https://stef302.github.io/MonOS64-site/bios.img",
             "size": 1474560,
             "async": true
         },
