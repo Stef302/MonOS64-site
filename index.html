@@ -120,6 +120,10 @@
         <figcaption>Le même bureau par l'entrée BIOS/VESA de l'ISO (SeaBIOS, -vga std) : 1280×800, 142 couleurs.</figcaption>
       </figure>
       <figure>
+        <img src="dialogue-os.png" alt="app de dialogue dans le bureau">
+        <figcaption>App de dialogue chargée depuis MOSFS dans le bureau ; elle reçoit les messages du PC par COM1 et y répond.</figcaption>
+      </figure>
+      <figure>
         <img src="menu-recuperation.png" alt="menu de récupération">
         <figcaption>Menu de récupération UEFI (panneaux dessinés dans le framebuffer) : démarrer, infos, redémarrer, éteindre, console série.</figcaption>
       </figure>
@@ -135,8 +139,9 @@
       <tr><td>Bureau graphique UEFI 1280×800</td><td class="ok">OK</td><td>capture 142 couleurs sous OVMF</td></tr>
       <tr><td>Bureau graphique BIOS/VESA 1280×800</td><td class="ok">OK</td><td>capture 142 couleurs sous SeaBIOS (QEMU, -vga std)</td></tr>
       <tr><td>Menu de récupération graphique</td><td class="ok">OK</td><td>options 1–5 mesurées (démarrage, infos, reset, extinction ACPI, console série)</td></tr>
+      <tr><td>Dialogue OS ↔ PC (COM1)</td><td class="ok">OK</td><td>l'app répond « OS&gt; &lt;ligne&gt; » (25 octets relus par le PC, capture dialogue-os.png)</td></tr>
       <tr><td>Écriture disque (ATA PIO, noyau 64 bits)</td><td class="ok">OK en QEMU IDE</td><td>persistance md5 sur deux démarrages ; AHCI non supporté</td></tr>
-      <tr><td>.mos natifs exécutés par l'OS</td><td class="non">NON</td><td>apps compilées AArch64 Linux ; le noyau n'exécute pas d'apps</td></tr>
+      <tr><td>.mos natifs exécutés par l'OS</td><td class="part">PARTIEL</td><td>une app graphique chargée depuis MOSFS (CALC_GUI, DIALOGUE) avec clics routés ; pas de multi-apps ni de focus clavier</td></tr>
       <tr><td>Démarrage de l'OS dans v86/v86_64</td><td class="part">instable</td><td>v86 d'origine panique en mode long ; v86_64 à tester</td></tr>
       <tr><td>Bureau graphique en ligne (WASM)</td><td class="non">NON</td><td>aucune build QEMU WASM publique avec affichage VGA</td></tr>
     </table>
