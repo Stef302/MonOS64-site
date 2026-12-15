@@ -9,7 +9,7 @@
         "arch": "x86_64",
         "ui": "text"
     },
-    "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par l'entree BIOS (VESA, SeaBIOS) comme par l'entree UEFI (OVMF). L'image disquette os.img reste le noyau texte de demonstration ; le bureau graphique n'est pas prouve sous v86.",
+    "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par l'entree BIOS (VESA, SeaBIOS) comme par l'entree UEFI (OVMF). Compte utilisateur persistant (disque ATA), multi-fenetres avec reduire/plein ecran/fermer. L'image disquette os.img reste le noyau texte de demonstration.",
     "machine": {
         "memory_mb": 256,
         "vram_mb": 8,
@@ -26,7 +26,7 @@
         },
         "cdrom": {
             "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
-            "size": 19052544,
+            "size": 20260864,
             "async": true
         }
     }
