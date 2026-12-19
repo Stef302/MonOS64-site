@@ -1,33 +1,28 @@
 {
-    "schema": "v86-machine/1",
-    "id": "monos64",
-    "name": "MonOS64",
-    "os": {
-        "family": "MonOS",
-        "distro": "MonOS64",
-        "version": "1.0",
-        "arch": "x86_64",
-        "ui": "text"
-    },
-    "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par l'entree BIOS (VESA, SeaBIOS) comme par l'entree UEFI (OVMF). Compte utilisateur persistant (disque ATA), multi-fenetres avec reduire/plein ecran/fermer. L'image disquette os.img reste le noyau texte de demonstration.",
-    "machine": {
-        "memory_mb": 256,
-        "vram_mb": 8,
-        "acpi": false,
-        "boot_order": "fd,cd,hd",
-        "net_device_type": "none",
-        "relay_url": ""
-    },
-    "media": {
-        "fda": {
-            "url": "https://stef302.github.io/MonOS64-site/bios.img",
-            "size": 1474560,
-            "async": true
-        },
-        "cdrom": {
-            "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
-            "size": 20260864,
-            "async": true
-        }
+  "schema": "v86-machine/1",
+  "id": "monos64",
+  "name": "MonOS64",
+  "os": {
+    "family": "MonOS",
+    "distro": "MonOS64",
+    "version": "1.0",
+    "arch": "x86_64",
+    "ui": "text"
+  },
+  "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par UEFI (OVMF) ou BIOS (VESA, SeaBIOS). Compte utilisateur persistant (disque ATA), multi-fenetres avec reduire/plein ecran/fermer.",
+  "machine": {
+    "memory_mb": 256,
+    "vram_mb": 8,
+    "acpi": false,
+    "boot_order": "cd,hd,fd",
+    "net_device_type": "none",
+    "relay_url": ""
+  },
+  "media": {
+    "cdrom": {
+      "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
+      "size": 20260864,
+      "async": true
     }
+  }
 }
