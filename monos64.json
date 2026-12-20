@@ -21,7 +21,7 @@
   "media": {
     "cdrom": {
       "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
-      "size": 20260864,
+      "size": 20350976,
       "async": true
     }
   }
