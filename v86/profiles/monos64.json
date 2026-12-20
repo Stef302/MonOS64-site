@@ -9,24 +9,19 @@
         "arch": "x86_64",
         "ui": "text"
     },
-    "description": "MonOS64 - OS 64 bits ecrit en Rose. Demarre par l'entree BIOS (SeaBIOS) : banniere texte VGA du noyau de demonstration. Le bureau graphique Rose 1280x800 est un livrable UEFI, non supporte par v86.",
+    "description": "MonOS64 - OS 64 bits ecrit en Rose. ISO hybride : bureau graphique Rose 1280x800 par UEFI (OVMF) ou BIOS (VESA, SeaBIOS). Compte utilisateur persistant (disque ATA), multi-fenetres avec reduire/plein ecran/fermer.",
     "machine": {
         "memory_mb": 256,
         "vram_mb": 8,
         "acpi": false,
-        "boot_order": "fd,cd,hd",
+        "boot_order": "cd,hd,fd",
         "net_device_type": "none",
         "relay_url": ""
     },
     "media": {
-        "fda": {
-            "url": "https://stef302.github.io/MonOS64-site/os.img",
-            "size": 1474560,
-            "async": true
-        },
         "cdrom": {
             "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
-            "size": 18872320,
+            "size": 20350976,
             "async": true
         }
     }
