@@ -23,6 +23,11 @@
             "url": "https://stef302.github.io/MonOS64-site/MonOS64.iso",
             "size": 20350976,
             "async": true
+        },
+        "hda": {
+            "url": "https://stef302.github.io/MonOS64-site/monos64-hda.img",
+            "size": 104857600,
+            "async": true
         }
     }
 }
