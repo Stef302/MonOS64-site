@@ -135,6 +135,26 @@
         <img src="captures/app-parametres.png" alt="app parametres dans le bureau">
         <figcaption>App PARAM_GU (paramètres) dans sa fenêtre : UTILISATEUR, SYSTEME, ECRAN, HEURE BCD, MOT DE PASSE, COMMANDES DU SHELL (capture réelle QEMU UEFI).</figcaption>
       </figure>
+      <figure>
+        <img src="captures/ide-rose-app.png" alt="app IDE Rose dans le bureau MonOS64">
+        <figcaption>App IDE_ROSE.MOS (ABI Rose MonOS64) dans sa fenêtre : barre « ROSE IDE », boutons VERIF/LANCER/AOT/TRANSPILE C, éditeur d'exemple et console « PRET - CHOISISSEZ UNE ACTION » (capture réelle QEMU UEFI).</figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ide-rose-verif.png" alt="IDE Rose après VERIF">
+        <figcaption>IDE_ROSE après clic sur VERIF : la console affiche « VERIF : CODE VALIDE » (capture réelle QEMU UEFI).</figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ide-rose-lancer.png" alt="IDE Rose après LANCER">
+        <figcaption>IDE_ROSE après clic sur LANCER : la console affiche « RUN : EXECUTION OK » (capture réelle QEMU UEFI).</figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ide-rose-aot.png" alt="IDE Rose après AOT">
+        <figcaption>IDE_ROSE après clic sur AOT : la console affiche le résultat AOT (« AOT : BINAIRE NAIF OK ») (capture réelle QEMU UEFI).</figcaption>
+      </figure>
+      <figure>
+        <img src="captures/ide-rose-transpile-c.png" alt="IDE Rose après TRANSPILE C">
+        <figcaption>IDE_ROSE après clic sur TRANSPILE C : la console affiche « TRANSPILE C : OK » (capture réelle QEMU UEFI).</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -150,6 +170,7 @@
       <tr><td>Dialogue OS ↔ PC (COM1)</td><td class="ok">OK</td><td>l'app répond « OS&gt; &lt;ligne&gt; » (25 octets relus par le PC, capture dialogue-os.png)</td></tr>
       <tr><td>Écriture disque (ATA PIO, noyau 64 bits)</td><td class="ok">OK en QEMU IDE</td><td>persistance md5 sur deux démarrages ; AHCI non supporté</td></tr>
       <tr><td>.mos natifs exécutés par l'OS</td><td class="ok">OK</td><td>apps chargées depuis MOSFS et dessinées dans leurs fenêtres (HORLOGE cadran 7-segments, PARAM_GU paramètres), multi-apps avec rappel chaque seconde ; capture réelle</td></tr>
+      <tr><td>App IDE Rose (IDE_ROSE.MOS)</td><td class="ok">OK</td><td>app ABI Rose lancée depuis le menu démarrer ; fenêtre (100,100,400,300) visible, clics VERIF/LANCER/AOT/TRANSPILE C changent la console (captures réelles QEMU UEFI)</td></tr>
       <tr><td>Démarrage de l'OS dans v86/v86_64</td><td class="part">instable</td><td>v86 d'origine panique en mode long ; v86_64 à tester</td></tr>
       <tr><td>Bureau graphique en ligne (WASM)</td><td class="non">NON</td><td>aucune build QEMU WASM publique avec affichage VGA</td></tr>
     </table>
